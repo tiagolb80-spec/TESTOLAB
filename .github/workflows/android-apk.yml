@@ -42,11 +42,11 @@ jobs:
           from pathlib import Path
           p = Path("capacitor/android/app/src/main/AndroidManifest.xml")
           s = p.read_text()
-          permission = '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\\n'
+          permission = '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n'
           if "android.permission.SCHEDULE_EXACT_ALARM" not in s:
               s = s.replace("<manifest", "<manifest", 1)
               pos = s.find(">", s.find("<manifest")) + 1
-              s = s[:pos] + "\\n" + permission + s[pos:]
+              s = s[:pos] + "\n" + permission + s[pos:]
               p.write_text(s)
           PY
 
