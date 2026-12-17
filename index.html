@@ -349,6 +349,14 @@ async function syncNativeReminders(){
     let permission=await plugin.checkPermissions();
     if(permission.display!=="granted")permission=await plugin.requestPermissions();
     if(permission.display!=="granted"){$("remStatus").textContent="Permita notificações do TestoLab nas configurações do Android.";return false;}
+    if(plugin.checkExactNotificationSetting){
+      let exact=await plugin.checkExactNotificationSetting();
+      if(exact.exactAlarm!=="granted"){
+        $("remStatus").textContent="O Android precisa permitir alarmes exatos. Abra as configurações que aparecerem e autorize o TestoLab; depois volte e salve o lembrete novamente.";
+        if(plugin.changeExactNotificationSetting)await plugin.changeExactNotificationSetting();
+        return false;
+      }
+    }
     const pending=await plugin.getPending();
     const oldIds=(pending.notifications||[]).filter(n=>n.id>=REMINDER_NOTIFICATION_BASE&&n.id<REMINDER_NOTIFICATION_BASE+100).map(n=>({id:n.id}));
     if(oldIds.length)await plugin.cancel({notifications:oldIds});
