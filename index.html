@@ -9,14 +9,70 @@
 nav{display:flex;gap:7px;padding:12px;overflow:auto;position:sticky;top:0;background:#0b1220ed;z-index:5;border-bottom:1px solid var(--line)}nav button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 13px;border-radius:10px;font-weight:600}nav button.active{background:#21483f;color:#baf5e5;border-color:#397b6b}
 main{max-width:760px;margin:auto;padding:16px 14px 60px}.view{display:none}.view.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}.card h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:11px}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#0e1828;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--txt);font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}button.primary{background:var(--accent);color:#09231d;border:0;border-radius:10px;padding:12px 15px;font-weight:800}button.secondary,.smallbtn{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 12px;font-weight:600}.actions{display:flex;gap:8px;flex-wrap:wrap}.result{background:#0d2a27;border:1px solid #276356;padding:14px;border-radius:12px;margin-top:12px}.result strong{font-size:24px;color:var(--accent)}.result p{margin:3px 0;color:#b4d9ce;font-size:12px}.ester-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ester{background:#101b2b;padding:10px;border-radius:10px;border:1px solid var(--line)}.ester label{font-size:11px;color:var(--muted);display:block;margin-bottom:6px}.ester input{padding:8px}.list{display:flex;flex-direction:column;gap:8px}.item{background:#101b2b;padding:12px;border-radius:10px;border:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.item small{display:block;color:var(--muted);margin-top:4px}.item button{background:transparent;color:#f19b9b;border:0;font-size:18px}.notice{border-left:3px solid var(--warn);padding:9px 11px;background:#2a2418;color:#e8d5ad;border-radius:5px;font-size:12px;line-height:1.5}.chartwrap{background:#0e1828;border-radius:12px;padding:10px;overflow:hidden}canvas{width:100%;height:220px;display:block}.empty{color:var(--muted);text-align:center;padding:20px;font-size:13px}.check{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.check input{width:auto}.hidden{display:none!important}footer{text-align:center;color:#71839a;font-size:11px;padding:18px}
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.ester-grid{grid-template-columns:1fr 1fr}main{padding:13px 11px 50px}.card{padding:14px}}
+
+/* TESTOLAB DARK PREMIUM */
+:root{color-scheme:dark;--bg:#070d18;--panel:#101a2a;--panel2:#15243a;--line:#263851;--txt:#f2f6fc;--muted:#91a4bc;--accent:#48e0bd;--warn:#f3c879;--blue:#7db7ff;--glow:rgba(72,224,189,.13)}
+body{background:radial-gradient(ellipse at 50% -20%,#19314a 0%,#070d18 58%);letter-spacing:.01em}
+header{padding:25px 18px 20px;background:linear-gradient(125deg,rgba(19,42,62,.98),rgba(8,17,31,.98));border-bottom:1px solid #29445c;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(72,224,189,.12);border-radius:50%;right:-65px;top:-105px;box-shadow:0 0 0 22px rgba(72,224,189,.025),0 0 0 48px rgba(72,224,189,.02)}
+header .top{position:relative;z-index:1}h1{font-size:27px;font-weight:850;letter-spacing:2px}header p{letter-spacing:.02em}
+.tag{background:rgba(72,224,189,.08);border-color:#286b62;font-weight:750;letter-spacing:.08em}
+nav{padding:10px 12px;background:rgba(7,13,24,.94);backdrop-filter:blur(16px);border-bottom:1px solid #203149;scrollbar-width:none}
+nav button{background:#101b2b;border-color:#263851;border-radius:12px;padding:11px 14px;transition:.18s}
+nav button.active{background:linear-gradient(135deg,#164b46,#173a42);color:#c8fff1;border-color:#368e7b;box-shadow:0 5px 18px rgba(34,205,169,.12)}
+main{max-width:900px;padding:20px 15px 70px}
+.card{background:linear-gradient(145deg,rgba(17,29,46,.98),rgba(13,23,38,.98));border-color:#263951;border-radius:19px;padding:18px;box-shadow:0 10px 28px rgba(0,0,0,.13)}
+.card h2{font-size:17px;letter-spacing:.01em}
+button.primary{background:linear-gradient(135deg,#56e7c3,#35c5ad);box-shadow:0 5px 16px rgba(53,197,173,.16);transition:transform .15s,filter .15s}
+button.primary:active,.secondary:active{transform:scale(.98)}
+button.secondary,.smallbtn{border-radius:11px}
+input,select,textarea{background:#091321;border-color:#2a3d56;border-radius:11px}
+.result{background:linear-gradient(135deg,#0d302d,#102a34);border-color:#276b60}
+.chartwrap{background:#091422;border:1px solid #20334b;border-radius:15px}
+.item{background:#0c1726;border-color:#263951;border-radius:12px}
+.notice{border-radius:10px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.metric{background:linear-gradient(145deg,#14263a,#0d1929);border:1px solid #2a4059;border-radius:16px;padding:15px;min-width:0}
+.metric .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-weight:750}
+.metric .v{font-size:clamp(21px,5vw,29px);font-weight:850;letter-spacing:-.04em;margin:7px 0 2px;overflow-wrap:anywhere}
+.metric .s{font-size:11px;color:var(--muted);line-height:1.45}
+.metric.highlight{border-color:#2b766b;background:linear-gradient(145deg,#123b3b,#102433);box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.section-kicker{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px}
+.hero-card{background:linear-gradient(120deg,#143a42,#13253a 72%,#17253b);border:1px solid #2c665f;border-radius:19px;padding:19px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero-card h2{font-size:22px;margin:0 0 6px;letter-spacing:-.02em}
+.hero-card p{font-size:13px;color:#bdd2df;line-height:1.55;margin:0;max-width:540px}
+.hero-orb{position:absolute;width:130px;height:130px;border-radius:50%;border:1px solid rgba(72,224,189,.22);right:-40px;top:-48px;box-shadow:0 0 0 17px rgba(72,224,189,.04),0 0 0 36px rgba(72,224,189,.025)}
+.dash-action{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #263851}
+.dash-action:last-child{border-bottom:0;padding-bottom:0}
+.dash-action strong{font-size:13px}.dash-action small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.dash-link{color:var(--accent);font-size:12px;font-weight:750;background:transparent;border:1px solid #2b665f;border-radius:10px;padding:9px 11px;white-space:nowrap}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;box-shadow:0 0 10px rgba(72,224,189,.5)}
+@media(min-width:650px){.dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.metric{padding:17px}}
+@media(max-width:520px){header{padding:21px 15px 17px}main{padding:14px 11px 50px}.card{padding:15px}.dashboard-grid{gap:8px}.metric{padding:12px}.metric .k{font-size:10px}}
+
 </style></head>
 <body>
 <header><div class="top"><h1>TESTOLAB</h1><span class="tag">PROTÓTIPO 0.1</span></div><p>Registro, cálculo e acompanhamento laboratorial</p></header>
 <nav>
-<button class="active" data-tab="calc">Calculadora</button><button data-tab="labs">Exames</button><button data-tab="model">Modelo</button><button data-tab="reminders">Lembretes</button><button data-tab="data">Dados</button>
+<button class="active" data-tab="dashboard">Visão geral</button><button data-tab="calc">Calculadora</button><button data-tab="labs">Exames</button><button data-tab="model">Modelo</button><button data-tab="reminders">Lembretes</button><button data-tab="data">Dados</button>
 </nav>
 <main>
-<section class="view active" id="calc">
+<section class="view active" id="dashboard">
+<div class="hero-card"><div class="hero-orb"></div><div class="section-kicker">Seu painel de saúde hormonal</div><h2>Acompanhe sua evolução.</h2><p>Centralize exames, registros e tendências em um só lugar. Seus resultados reais sempre ficam separados das estimativas do modelo.</p></div>
+<div class="dashboard-grid">
+<div class="metric highlight"><div class="k">Testosterona total</div><div class="v" id="dashTotal">—</div><div class="s" id="dashTotalSub">Aguardando exame registrado</div></div>
+<div class="metric"><div class="k">Exames registrados</div><div class="v" id="dashLabs">0</div><div class="s">No histórico deste dispositivo</div></div>
+<div class="metric"><div class="k">Aplicações registradas</div><div class="v" id="dashApps">0</div><div class="s">Registros salvos</div></div>
+<div class="metric"><div class="k">Última coleta</div><div class="v" id="dashDate">—</div><div class="s" id="dashDateSub">Nenhuma coleta registrada</div></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="section-kicker">Acesso rápido</div>
+<div class="dash-action"><div><strong>Adicionar resultado laboratorial</strong><small>Registre valores e referências do laudo.</small></div><button class="dash-link" data-go="labs">Abrir exames</button></div>
+<div class="dash-action"><div><strong>Registrar aplicação</strong><small>Mantenha o histórico cronológico atualizado.</small></div><button class="dash-link" data-go="calc">Abrir registros</button></div>
+<div class="dash-action"><div><strong>Configurar lembretes</strong><small>Consulte seus próximos alertas.</small></div><button class="dash-link" data-go="reminders">Configurar</button></div>
+</div>
+<div class="card"><div class="section-kicker">Acompanhamento</div><h2 style="margin-bottom:7px">Seu histórico em perspectiva</h2><p class="muted" id="dashInsight">Quando você registrar exames e aplicações, o painel mostrará um resumo da sua evolução.</p><div class="notice" style="margin-top:12px">O TESTOLAB organiza informações e oferece estimativas educativas. Resultados laboratoriais devem ser interpretados considerando sintomas, horário da coleta, referências do laboratório e avaliação profissional.</div></div>
+</section>
+<section class="view" id="calc">
 <div class="card"><h2>Calculadora de quantidade</h2>
 <div class="field"><label>Composto / formulação</label><select id="compound"><option value="propionato">Propionato</option><option value="enantato">Enantato</option><option value="cipionato">Cipionato</option><option value="undec">Undecilato injetável</option><option value="durateston">Durateston (4 ésteres)</option><option value="custom">Outro / personalizado</option></select></div>
 <div id="singleFields"><div class="grid"><div class="field"><label>Concentração (mg/mL)</label><input id="concentration" type="number" min="0" step="any" placeholder="Ex.: 200"></div><div class="field"><label>Volume aplicado (mL)</label><input id="volume" type="number" min="0" step="any" placeholder="Ex.: 0,5"></div></div></div>
@@ -69,7 +125,9 @@ for(const lab of (db.labs||[])){for(const key of ["refTotal","refFree","refE2","
 function persist(){localStorage.setItem("testolab_v1",JSON.stringify(db));renderAll()}
 function num(id){const v=$(id).value.trim();return v===""?null:Number(v)}
 function fmt(n,d=2){return Number(n).toLocaleString("pt-BR",{maximumFractionDigits:d})}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="labs")drawChart()}));
+function openTab(tab){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===tab));if(tab==="labs")drawChart();if(tab==="dashboard")renderDashboard()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.tab)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.go)));
 $("compound").addEventListener("change",()=>{const d=$("compound").value==="durateston";$("singleFields").classList.toggle("hidden",d);$("durFields").classList.toggle("hidden",!d);$("calcResult").classList.add("hidden")});
 $("calculate").onclick=()=>{const v=$("compound").value,vol=v==="durateston"?num("dvolume"):num("volume");if(vol===null||vol<=0){alert("Informe um volume maior que zero.");return}let parts=[],total=0;if(v==="durateston"){for(const [id,name] of [["dprop","Propionato"],["dphen","Fenilpropionato"],["diso","Isocaproato"],["ddec","Decanoato"]]){const c=num(id);if(c===null||c<0){alert("Confira a concentração de cada éster.");return}const mg=c*vol;total+=mg;parts.push(name+": "+fmt(mg)+" mg")}}else{const c=num("concentration");if(c===null||c<=0){alert("Informe uma concentração válida.");return}total=c*vol;parts.push("Quantidade: "+fmt(total)+" mg")}const box=$("calcResult");box.innerHTML="<strong>"+fmt(total)+" mg</strong><p>Quantidade total calculada</p>"+parts.map(x=>"<p>"+x+"</p>").join("")+($("interval").value?"<p>Intervalo informado: "+$("interval").value+" dias (não avaliado clinicamente)</p>":"");box.classList.remove("hidden");drawProjection()};
 $("appDate").value=today;$("labDate").value=today;$("remDate").value=db.reminder.date||today;
@@ -142,7 +200,17 @@ $("saveLab").onclick=()=>{const total=num("total");if(total===null){alert("Infor
 $("aiEndpoint").value=getAIEndpoint();
 $("saveAIEndpoint").onclick=()=>{const value=$("aiEndpoint").value.trim().replace(/\/+$/,"");if(value&&!/^https:\/\//i.test(value)){alert("Use um endereço HTTPS válido.");return}localStorage.setItem("testolab_ai_endpoint",value);$("aiEndpointStatus").textContent=value?"Endereço salvo neste dispositivo.":"Endereço removido.";};
 $("testAIEndpoint").onclick=async()=>{const value=$("aiEndpoint").value.trim().replace(/\/+$/,"");if(!/^https:\/\//i.test(value)){alert("Informe primeiro o endereço HTTPS do Worker.");return}const status=$("aiEndpointStatus");status.textContent="Testando...";try{const r=await fetch(value+"/health");const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||"Servidor não respondeu corretamente.");status.textContent="Conexão OK — "+j.service+" / "+j.model;}catch(e){status.textContent="Falha na conexão: "+e.message;}};
-function renderAll(){const apps=$("appList");apps.innerHTML=db.apps.length?"":"<div class='empty'>Nenhuma aplicação registrada.</div>";[...db.apps].map((x,i)=>({...x,i})).reverse().forEach(x=>{const d=document.createElement("div");d.className="item";d.innerHTML="<div><b>"+x.date+" • "+(x.time||"")+"</b><small>"+x.compound+" • "+(x.volume??"—")+" mL • "+(x.mg===null?"quantidade não calculada":fmt(x.mg)+" mg")+(x.note?" • "+x.note:"")+"</small></div><button aria-label='Remover' data-i="+x.i+">×</button>";d.querySelector("button").onclick=()=>{db.apps.splice(x.i,1);persist()};apps.appendChild(d)});const labs=$("labList");labs.innerHTML=db.labs.length?"":"<div class='empty'>Nenhum exame registrado.</div>";[...db.labs].map((x,i)=>({...x,i})).reverse().forEach(x=>{const d=document.createElement("div");d.className="item";d.innerHTML="<div><b>"+x.date+" • TT "+fmt(x.total,0)+" ng/dL</b><small>"+(x.compound||"")+(x.note?" • "+x.note:"")+"</small></div><button aria-label='Remover' data-i="+x.i+">×</button>";d.querySelector("button").onclick=()=>{db.labs.splice(x.i,1);persist();drawChart()};labs.appendChild(d)});$("remEnabled").checked=!!db.reminder.enabled;$("remDate").value=db.reminder.date||today;$("remInterval").value=db.reminder.interval||14;$("remTime").value=db.reminder.time||"12:00";const stats=$("modelStats");if(db.labs.length||db.apps.length){stats.innerHTML="Aplicações registradas: "+db.apps.length+" • Exames: "+db.labs.length}else{stats.textContent="Adicione exames e registros de aplicação para visualizar a quantidade de dados disponível."}}
+function renderDashboard(){
+ const latest=[...(db.labs||[])].filter(x=>Number.isFinite(Number(x.total))).sort((a,b)=>(b.date||"").localeCompare(a.date||""))[0];
+ $("dashTotal").textContent=latest?fmt(latest.total,0)+" ng/dL":"—";
+ $("dashTotalSub").textContent=latest?"Último resultado registrado":"Aguardando exame registrado";
+ $("dashLabs").textContent=(db.labs||[]).length;
+ $("dashApps").textContent=(db.apps||[]).length;
+ $("dashDate").textContent=latest?.date?latest.date.split("-").reverse().join("/"):"—";
+ $("dashDateSub").textContent=latest?"Última coleta registrada":"Nenhuma coleta registrada";
+ $("dashInsight").textContent=latest?"Seu último registro de testosterona total é de "+latest.date.split("-").reverse().join("/")+". Registre novos exames ao longo do tempo para acompanhar tendências; uma medição isolada não define diagnóstico.": "Ainda não há exames no histórico. Comece registrando um resultado laboratorial para liberar o resumo de acompanhamento.";
+}
+function renderAll(){const apps=$("appList");apps.innerHTML=db.apps.length?"":"<div class='empty'>Nenhuma aplicação registrada.</div>";[...db.apps].map((x,i)=>({...x,i})).reverse().forEach(x=>{const d=document.createElement("div");d.className="item";d.innerHTML="<div><b>"+x.date+" • "+(x.time||"")+"</b><small>"+x.compound+" • "+(x.volume??"—")+" mL • "+(x.mg===null?"quantidade não calculada":fmt(x.mg)+" mg")+(x.note?" • "+x.note:"")+"</small></div><button aria-label='Remover' data-i="+x.i+">×</button>";d.querySelector("button").onclick=()=>{db.apps.splice(x.i,1);persist()};apps.appendChild(d)});const labs=$("labList");labs.innerHTML=db.labs.length?"":"<div class='empty'>Nenhum exame registrado.</div>";[...db.labs].map((x,i)=>({...x,i})).reverse().forEach(x=>{const d=document.createElement("div");d.className="item";d.innerHTML="<div><b>"+x.date+" • TT "+fmt(x.total,0)+" ng/dL</b><small>"+(x.compound||"")+(x.note?" • "+x.note:"")+"</small></div><button aria-label='Remover' data-i="+x.i+">×</button>";d.querySelector("button").onclick=()=>{db.labs.splice(x.i,1);persist();drawChart()};labs.appendChild(d)});$("remEnabled").checked=!!db.reminder.enabled;$("remDate").value=db.reminder.date||today;$("remInterval").value=db.reminder.interval||14;$("remTime").value=db.reminder.time||"12:00";const stats=$("modelStats");if(db.labs.length||db.apps.length){stats.innerHTML="Aplicações registradas: "+db.apps.length+" • Exames: "+db.labs.length}else{stats.textContent="Adicione exames e registros de aplicação para visualizar a quantidade de dados disponível."}renderDashboard()}
 const PK_DATA = {
   propionato:   {name:"Propionato",        half:1.0,  tmax:1.0, active:0.84, color:"#62d6b5", peakPerMg:18},
   enantato:     {name:"Enantato",          half:5.5,  tmax:1.5, active:0.72, color:"#8db8ff", peakPerMg:7.0},
