@@ -47,12 +47,13 @@ input,select,textarea{background:#091321;border-color:#2a3d56;border-radius:11px
 .dash-action strong{font-size:13px}.dash-action small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
 .dash-link{color:var(--accent);font-size:12px;font-weight:750;background:transparent;border:1px solid #2b665f;border-radius:10px;padding:9px 11px;white-space:nowrap}
 .status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;box-shadow:0 0 10px rgba(72,224,189,.5)}
+.connection-status{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 11px;border:1px solid #526174;border-radius:999px;background:rgba(10,20,34,.72);font-size:12px;color:#c6d3e2}.connection-indicator{width:8px;height:8px;border-radius:50%;background:#e3b65d;box-shadow:0 0 9px currentColor}.connection-status.connected{border-color:#286b62;color:#aaf3df}.connection-status.connected .connection-indicator{background:#48e0bd}.connection-status.disconnected{border-color:#75434b;color:#ffc0c5}.connection-status.disconnected .connection-indicator{background:#ef7884}.connection-status.warning{border-color:#806b3e;color:#f3d69a}.connection-status.warning .connection-indicator{background:#e3b65d}
 @media(min-width:650px){.dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.metric{padding:17px}}
 @media(max-width:520px){header{padding:21px 15px 17px}main{padding:14px 11px 50px}.card{padding:15px}.dashboard-grid{gap:8px}.metric{padding:12px}.metric .k{font-size:10px}}
 
 </style></head>
 <body>
-<header><div class="top"><h1>TESTOLAB</h1><span class="tag">DARK PREMIUM</span></div><p>Registro, cálculo e acompanhamento laboratorial</p></header>
+<header><div class="top"><h1>TESTOLAB</h1><span class="tag">DARK PREMIUM</span></div><p>Registro, cálculo e acompanhamento laboratorial</p><div id="aiConnectionStatus" class="connection-status" role="status" aria-live="polite"><span class="connection-indicator"></span>Verificando conexão com a IA...</div></header>
 <nav>
 <button class="active" data-tab="dashboard">Visão geral</button><button data-tab="calc">Calculadora</button><button data-tab="labs">Exames</button><button data-tab="model">Modelo</button><button data-tab="reminders">Lembretes</button><button data-tab="data">Dados</button>
 </nav>
@@ -112,8 +113,8 @@ input,select,textarea{background:#091321;border-color:#2a3d56;border-radius:11px
 </section>
 <section class="view" id="data">
 <div class="card"><h2>Backup e restauração</h2><p class="muted">Exporte seus registros em JSON para guardar uma cópia. Os dados deste aplicativo ficam no armazenamento local deste navegador.</p><div class="actions"><button class="primary" id="exportData">Exportar backup</button><label class="secondary" for="importFile">Importar backup JSON</label><input id="importFile" type="file" accept="application/json" class="hidden"></div><p class="muted" id="dataStatus"></p></div>
-<div class="card"><h2>Configuração da IA gratuita</h2><p class="muted">Cole aqui o endereço do seu Cloudflare Worker depois de implantá-lo. A chave do Gemini nunca deve ser colocada neste campo nem no aplicativo.</p><div class="field"><label for="aiEndpoint">Endereço do servidor HTTPS</label><input id="aiEndpoint" type="url" placeholder="https://testolab-ai.seu-subdominio.workers.dev"></div><div class="actions"><button class="primary" id="saveAIEndpoint">Salvar endereço</button><button class="secondary" id="testAIEndpoint">Testar conexão</button></div><p id="aiEndpointStatus" class="muted"></p></div>
-<div class="card"><h2>Privacidade</h2><p class="muted">Os exames ficam no armazenamento local do dispositivo. Se você escolher usar a IA, somente valores numéricos, unidades e faixas de referência são enviados ao servidor configurado; datas, formulação, observações, nome, documentos e identificadores não são enviados. O Gemini gratuito pode usar o conteúdo enviado para melhorar produtos do Google. Faça backups regulares e não envie dados que possam identificar você.</p><button class="secondary" id="clearData">Apagar todos os dados locais</button></div>
+<div class="card"><h2>Serviço de interpretação por IA</h2><p class="muted">O TESTOLAB se conecta automaticamente ao servidor oficial de interpretação. A conexão é verificada sempre que o aplicativo é iniciado. A chave do provedor permanece protegida no servidor e não é armazenada no aplicativo.</p><p class="muted">A interpretação com IA só é solicitada quando você aciona essa função em um exame.</p></div>
+<div class="card"><h2>Privacidade</h2><p class="muted">Os exames ficam no armazenamento local do dispositivo. Quando você solicita uma interpretação por IA, somente valores numéricos, unidades e faixas de referência são enviados ao servidor; datas, formulação, observações, nome, documentos e identificadores não são enviados. O provedor de IA pode tratar o conteúdo enviado conforme suas próprias políticas. Faça backups regulares e não envie dados que possam identificar você.</p><button class="secondary" id="clearData">Apagar todos os dados locais</button></div>
 </section>
 </main><footer>TESTOLAB • Acompanhamento hormonal e laboratorial • Não substitui acompanhamento médico</footer>
 <script>
@@ -161,7 +162,36 @@ function interpretLab(x){
   ].filter(Boolean);
   return findings.length?findings.join(" "):"Dados insuficientes para interpretação automática.";
 }
-function getAIEndpoint(){return (localStorage.getItem("testolab_ai_endpoint")||"").trim().replace(/\/+$/,"")}
+const AI_ENDPOINT="https://testolab-ai.2025ppmg.workers.dev";
+function getAIEndpoint(){return AI_ENDPOINT}
+async function checkAIConnection(){
+  const status=$("aiConnectionStatus");
+  if(!status)return;
+  status.className="connection-status";
+  status.innerHTML='<span class="connection-indicator"></span>Verificando conexão com a IA...';
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),10000);
+  try{
+    const response=await fetch(AI_ENDPOINT+"/health",{method:"GET",cache:"no-store",signal:controller.signal});
+    let data={};
+    try{data=await response.json()}catch(e){throw new Error("Resposta inválida do servidor.")}
+    if(!response.ok||!data.ok)throw new Error(data.error||("Servidor respondeu com HTTP "+response.status));
+    if(data.provider_configured===false){
+      status.className="connection-status warning";
+      status.innerHTML='<span class="connection-indicator"></span>Servidor conectado, mas o provedor de IA não está configurado.';
+      return false;
+    }
+    status.className="connection-status connected";
+    const detail=data.service?( " — "+safeText(data.service)+(data.model?" / "+safeText(data.model):"") ):"";
+    status.innerHTML='<span class="connection-indicator"></span>Conexão com a IA estabelecida'+detail;
+    return true;
+  }catch(error){
+    status.className="connection-status disconnected";
+    const reason=error.name==="AbortError"?"tempo limite excedido":(error.message||"erro de rede");
+    status.innerHTML='<span class="connection-indicator"></span>Não foi possível conectar à IA: '+safeText(reason);
+    return false;
+  }finally{clearTimeout(timeout)}
+}
 function renderAIButton(lab){
   const box=$("labInterpretation");
   const button=document.createElement("button");button.className="secondary";button.type="button";button.textContent="Interpretar com IA gratuita + PubMed";button.style.marginTop="12px";
@@ -197,9 +227,7 @@ async function interpretWithAI(lab,button){
   }catch(error){const msg=document.createElement("p");msg.className="muted";msg.textContent="Não foi possível usar a IA: "+error.message;box.appendChild(msg);button.disabled=false;button.textContent="Tentar novamente com IA"}
 }
 $("saveLab").onclick=()=>{const total=num("total");if(total===null){alert("Informe a testosterona total.");return}const x={date:$("labDate").value,time:$("labTime").value,total,free:num("free"),freeUnit:$("freeUnit").value,shbg:num("shbg"),e2:num("e2"),e2Unit:$("e2Unit").value,dht:num("dht"),dhtUnit:$("dhtUnit").value,since:num("since"),refTotal:parseRange($("refTotal").value),refFree:parseRange($("refFree").value),refE2:parseRange($("refE2").value),refDht:parseRange($("refDht").value),refShbg:parseRange($("refShbg").value),compound:$("labCompound").value,note:$("labNote").value};db.labs.push(x);$("labInterpretation").textContent=interpretLab(x);$("labInterpretation").classList.remove("hidden");renderAIButton(x);persist();drawChart()};
-$("aiEndpoint").value=getAIEndpoint();
-$("saveAIEndpoint").onclick=()=>{const value=$("aiEndpoint").value.trim().replace(/\/+$/,"");if(value&&!/^https:\/\//i.test(value)){alert("Use um endereço HTTPS válido.");return}localStorage.setItem("testolab_ai_endpoint",value);$("aiEndpointStatus").textContent=value?"Endereço salvo neste dispositivo.":"Endereço removido.";};
-$("testAIEndpoint").onclick=async()=>{const value=$("aiEndpoint").value.trim().replace(/\/+$/,"");if(!/^https:\/\//i.test(value)){alert("Informe primeiro o endereço HTTPS do Worker.");return}const status=$("aiEndpointStatus");status.textContent="Testando...";try{const r=await fetch(value+"/health");const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||"Servidor não respondeu corretamente.");status.textContent="Conexão OK — "+j.service+" / "+j.model;}catch(e){status.textContent="Falha na conexão: "+e.message;}};
+
 function renderDashboard(){
  const latest=[...(db.labs||[])].filter(x=>Number.isFinite(Number(x.total))).sort((a,b)=>(b.date||"").localeCompare(a.date||""))[0];
  $("dashTotal").textContent=latest?fmt(latest.total,0)+" ng/dL":"—";
@@ -455,6 +483,7 @@ $("exportData").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{ty
 $("importFile").onchange=async e=>{try{const obj=JSON.parse(await e.target.files[0].text());if(!Array.isArray(obj.apps)||!Array.isArray(obj.labs))throw Error();if(confirm("Substituir os dados atuais pelo backup?")){db=obj;persist();$("dataStatus").textContent="Backup importado."}}catch(err){alert("Arquivo inválido ou incompatível.")}e.target.value=""};
 $("clearData").onclick=()=>{if(confirm("Apagar permanentemente todos os registros locais deste aplicativo?")){db={apps:[],labs:[],reminder:{enabled:false,date:today,interval:14,time:"12:00"}};persist();$("dataStatus").textContent="Dados locais apagados."}};
 renderAll();
+checkAIConnection();
 if(nativeLocalNotifications())setTimeout(()=>syncNativeReminders(),700);
 drawProjection();
 </script></body></html>
