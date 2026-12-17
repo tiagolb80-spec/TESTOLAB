@@ -17,3 +17,8 @@ Primeira versão de interface Android para o sistema Camhouse.
 
 ## Build
 O workflow GitHub Actions `.github/workflows/build-apk.yml` compila o APK debug e publica o artefato `Camhouse-APK`.
+
+## Consulta ao cartão SD
+- Interface para selecionar câmera, data e intervalo de horário e iniciar consulta das gravações do cartão SD.
+- A reprodução real requer ONVIF Profile G (serviços de gravação/replay) ou API específica do fabricante. Compatibilidade ONVIF genérica, por si só, não garante acesso às gravações do cartão.
+- A tela nesta etapa prepara o fluxo; busca e reprodução reais dependem de validar o modelo/firmware de cada câmera e implementar o serviço de integração.
