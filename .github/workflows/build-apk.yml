@@ -35,6 +35,20 @@ jobs:
           cp index.html capacitor/www/index.html
           if [ -f icon.svg ]; then cp icon.svg capacitor/www/icon.svg; fi
 
+      - name: Bundle native notifications plugin
+        working-directory: capacitor
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("www/index.html")
+          s = p.read_text()
+          tag = '<script src="./native-notifications.js"></script>\\n<script>'
+          if "native-notifications.js" not in s:
+              s = s.replace("<script>", tag, 1)
+              p.write_text(s)
+          PY
+          npm run build:native
+
       - name: Create Android project
         working-directory: capacitor
         run: npx cap add android
