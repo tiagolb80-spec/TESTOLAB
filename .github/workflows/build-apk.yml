@@ -43,6 +43,19 @@ jobs:
         working-directory: capacitor
         run: npx cap sync android
 
+      - name: Allow exact scheduled alarms
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("capacitor/android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permission = '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n'
+          if "android.permission.SCHEDULE_EXACT_ALARM" not in s:
+              pos = s.find(">", s.find("<manifest")) + 1
+              s = s[:pos] + "\n" + permission + s[pos:]
+              p.write_text(s)
+          PY
+
       - name: Configure Android SDK path
         run: echo "sdk.dir=$ANDROID_HOME" > capacitor/android/local.properties
 
