@@ -1,0 +1,19 @@
+# Camhouse Android
+
+Primeira versão de interface Android para o sistema Camhouse.
+
+## O que esta versão faz
+- Interface Dark Premium.
+- Cadastro local de até quatro câmeras (nome, host/IP, porta ONVIF, perfil, usuário e senha).
+- Preferência global de gravação: contínua, por movimento ou ambos.
+- Cadastro local de perfil de armazenamento S3/R2 (nome, endpoint e bucket).
+- Preferências persistidas no aparelho.
+
+## Limitações explícitas da versão 1.0
+- Ainda não implementa descoberta ONVIF, obtenção de stream RTSP, reprodução ao vivo ou gravação.
+- O formulário de nuvem salva somente o perfil de configuração; não transmite vídeos nem autentica no provedor.
+- Não armazena chaves secretas de nuvem. A integração futura deverá usar um serviço intermediário e credenciais protegidas.
+- O cadastro local de câmera nesta versão é para preparar a integração; as senhas não devem ser consideradas protegidas por armazenamento seguro.
+
+## Build
+O workflow GitHub Actions `.github/workflows/build-apk.yml` compila o APK debug e publica o artefato `Camhouse-APK`.
