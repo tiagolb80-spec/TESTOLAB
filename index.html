@@ -332,11 +332,53 @@ function drawProjection(){
 });
 $("compound").addEventListener("change", drawProjection);
 function drawChart(){const c=$("labChart");if(!c)return;const ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle="#2b3b53";ctx.fillStyle="#9aabc0";ctx.font="12px system-ui";const arr=[...db.labs].filter(x=>Number.isFinite(x.total)).sort((a,b)=>a.date.localeCompare(b.date));if(!arr.length){ctx.fillText("Adicione exames para visualizar os resultados.",18,110);return}const max=Math.max(100,...arr.map(x=>x.total))*1.15,min=0,left=48,right=w-16,top=16,bottom=h-32;for(let i=0;i<=4;i++){const y=bottom-(bottom-top)*i/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText(String(Math.round(max*i/4)),4,y+4)}const xs=arr.map((x,i)=>left+(arr.length===1?(right-left)/2:i*(right-left)/(arr.length-1)));ctx.strokeStyle="#62d6b5";ctx.lineWidth=3;ctx.beginPath();arr.forEach((x,i)=>{const y=bottom-(x.total/max)*(bottom-top);i?ctx.lineTo(xs[i],y):ctx.moveTo(xs[i],y)});ctx.stroke();arr.forEach((x,i)=>{const y=bottom-(x.total/max)*(bottom-top);ctx.fillStyle="#62d6b5";ctx.beginPath();ctx.arc(xs[i],y,5,0,Math.PI*2);ctx.fill();ctx.fillStyle="#edf3fb";ctx.fillText(fmt(x.total,0),xs[i]-14,y-10);ctx.fillStyle="#9aabc0";ctx.fillText(x.date.slice(5),xs[i]-16,h-8)})}
-$("saveReminder").onclick=async()=>{const interval=Number($("remInterval").value);if($("remEnabled").checked&&(!$("remDate").value||!Number.isInteger(interval)||interval<1)){alert("Informe uma data de referência e um intervalo válido em dias.");return}db.reminder={enabled:$("remEnabled").checked,date:$("remDate").value,interval,time:$("remTime").value};persist();if(db.reminder.enabled&&"Notification"in window&&Notification.permission==="default"){try{await Notification.requestPermission()}catch(e){}}$("remStatus").textContent="Configuração salva neste navegador. Para notificações confiáveis com o app fechado, será necessária a implementação Android nativa."};
-$("testReminder").onclick=async()=>{if(!("Notification"in window)){alert("Este navegador não oferece a API de notificações.");return}let p=Notification.permission;if(p==="default")p=await Notification.requestPermission();if(p==="granted")new Notification("TESTOLAB",{body:"BORA MONSTRÃO, HOJE É DIA DE TOMAR SUA TESTO"});else alert("Permissão de notificação não concedida.")};
+const REMINDER_NOTIFICATION_BASE=21000;
+const nativeLocalNotifications=()=>window.Capacitor?.Plugins?.LocalNotifications||null;
+function reminderDates(rem,limit=40){
+  if(!rem?.enabled||!rem.date||!rem.time||!Number.isInteger(Number(rem.interval))||Number(rem.interval)<1)return [];
+  const [y,m,d]=rem.date.split("-").map(Number),[hh,mm]=rem.time.split(":").map(Number);
+  if(!y||!m||!d||!Number.isFinite(hh)||!Number.isFinite(mm))return [];
+  const anchor=new Date(y,m-1,d,hh,mm,0,0),step=Number(rem.interval)*86400000,now=Date.now();
+  if(!Number.isFinite(anchor.getTime()))return [];
+  let t=anchor.getTime();if(t<=now)t+=Math.ceil((now-t+1000)/step)*step;
+  const out=[];for(let i=0;i<limit;i++,t+=step)out.push(new Date(t));return out;
+}
+async function syncNativeReminders(){
+  const plugin=nativeLocalNotifications();if(!plugin)return false;
+  try{
+    let permission=await plugin.checkPermissions();
+    if(permission.display!=="granted")permission=await plugin.requestPermissions();
+    if(permission.display!=="granted"){$("remStatus").textContent="Permita notificações do TestoLab nas configurações do Android.";return false;}
+    const pending=await plugin.getPending();
+    const oldIds=(pending.notifications||[]).filter(n=>n.id>=REMINDER_NOTIFICATION_BASE&&n.id<REMINDER_NOTIFICATION_BASE+100).map(n=>({id:n.id}));
+    if(oldIds.length)await plugin.cancel({notifications:oldIds});
+    if(!db.reminder.enabled){$("remStatus").textContent="Lembretes desativados.";return true;}
+    const dates=reminderDates(db.reminder);
+    if(!dates.length){$("remStatus").textContent="Não foi possível calcular as próximas datas. Confira data, intervalo e horário.";return false;}
+    await plugin.schedule({notifications:dates.map((at,i)=>({id:REMINDER_NOTIFICATION_BASE+i,title:"TESTOLAB",body:"BORA MONSTRÃO, HOJE É DIA DE TOMAR SUA TESTO",schedule:{at,allowWhileIdle:true},smallIcon:"ic_stat_icon_config_sample"}))});
+    $("remStatus").textContent="Lembrete Android agendado. Próximo alerta: "+dates[0].toLocaleString("pt-BR")+". Foram programadas "+dates.length+" ocorrências futuras.";
+    return true;
+  }catch(error){$("remStatus").textContent="Falha ao agendar no Android: "+(error.message||error);return false;}
+}
+$("saveReminder").onclick=async()=>{
+  const interval=Number($("remInterval").value);
+  if($("remEnabled").checked&&(!$("remDate").value||!Number.isInteger(interval)||interval<1||!$("remTime").value)){alert("Informe data, horário e intervalo válido em dias.");return}
+  db.reminder={enabled:$("remEnabled").checked,date:$("remDate").value,interval,time:$("remTime").value};persist();
+  if(nativeLocalNotifications()){await syncNativeReminders();}
+  else if(db.reminder.enabled&&"Notification"in window&&Notification.permission==="default"){try{await Notification.requestPermission()}catch(e){}$("remStatus").textContent="Configuração salva. No navegador, os alertas não são garantidos com a página fechada. Instale a versão Android para agendamento nativo."}
+  else $("remStatus").textContent=db.reminder.enabled?"Configuração salva neste navegador. Para alertas com a página fechada, use o APK Android.":"Lembretes desativados.";
+};
+$("testReminder").onclick=async()=>{
+  const plugin=nativeLocalNotifications();
+  if(plugin){try{let p=await plugin.checkPermissions();if(p.display!=="granted")p=await plugin.requestPermissions();if(p.display==="granted"){await plugin.schedule({notifications:[{id:29999,title:"TESTOLAB",body:"BORA MONSTRÃO, HOJE É DIA DE TOMAR SUA TESTO",schedule:{at:new Date(Date.now()+3000),allowWhileIdle:true}}]});alert("Notificação de teste agendada para daqui a 3 segundos.");}else alert("Permissão de notificação não concedida.");}catch(e){alert("Não foi possível testar: "+e.message)}return}
+  if(!("Notification"in window)){alert("No navegador, este recurso depende das permissões de notificação.");return}
+  let p=Notification.permission;if(p==="default")p=await Notification.requestPermission();
+  if(p==="granted")new Notification("TESTOLAB",{body:"BORA MONSTRÃO, HOJE É DIA DE TOMAR SUA TESTO"});else alert("Permissão de notificação não concedida.")
+};
 $("exportData").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="testolab-backup-"+today+".json";a.click();URL.revokeObjectURL(a.href)};
 $("importFile").onchange=async e=>{try{const obj=JSON.parse(await e.target.files[0].text());if(!Array.isArray(obj.apps)||!Array.isArray(obj.labs))throw Error();if(confirm("Substituir os dados atuais pelo backup?")){db=obj;persist();$("dataStatus").textContent="Backup importado."}}catch(err){alert("Arquivo inválido ou incompatível.")}e.target.value=""};
 $("clearData").onclick=()=>{if(confirm("Apagar permanentemente todos os registros locais deste protótipo?")){db={apps:[],labs:[],reminder:{enabled:false,date:today,interval:14,time:"12:00"}};persist();$("dataStatus").textContent="Dados locais apagados."}};
 renderAll();
+if(nativeLocalNotifications())setTimeout(()=>syncNativeReminders(),700);
 drawProjection();
 </script></body></html>
