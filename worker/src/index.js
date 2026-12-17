@@ -118,7 +118,14 @@ export default {
         return json({ error: "Informe ao menos um resultado numérico." }, 400, origin);
       }
       if (!env.GEMINI_API_KEY) return json({ error: "O servidor ainda não recebeu a chave do Gemini." }, 503, origin);
-      const evidence = await pubmedEvidence();
+      // PubMed é uma fonte complementar: uma indisponibilidade bibliográfica não deve bloquear a interpretação.
+      let evidence = [];
+      let pubmedWarning = null;
+      try {
+        evidence = await pubmedEvidence();
+      } catch (pubmedError) {
+        pubmedWarning = "O PubMed está temporariamente indisponível; a interpretação será feita sem referências bibliográficas recuperadas nesta consulta.";
+      }
       const prompt = `Você é um assistente educativo de interpretação laboratorial. Responda em português brasileiro, com cautela clínica. Não diagnostique, não prescreva, não recomende iniciar, interromper ou alterar hormônios/medicamentos. Não estime dose nem concentração sanguínea a partir de dose aplicada. Não invente artigos ou dados.
 Os únicos dados do paciente são os valores abaixo. Valores null significam não informados. As faixas são as informadas pelo usuário e podem estar ausentes. Compare somente quando unidade e faixa forem compatíveis; destaque quando a unidade não foi informada ou não permite comparação. Não trate valores de referência como limites diagnósticos universais. Considere que horário da coleta e tempo desde aplicação podem influenciar resultados, mas não conclua sem dados.
 DADOS NUMÉRICOS ANÔNIMOS (sem nome, data, laboratório ou observações):
@@ -150,7 +157,7 @@ Estruture: 1) resumo objetivo; 2) análise por marcador; 3) limitações/unidade
       }
       const text = (result?.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("\n").trim();
       if (!text) return json({ error: "A IA não retornou uma interpretação. Tente novamente." }, 502, origin);
-      return json({ interpretation: text, sources: evidence, model, privacy: "Somente valores numéricos, unidades e faixas de referência foram enviados. Nenhum identificador ou observação livre foi incluído." }, 200, origin);
+      return json({ interpretation: text, sources: evidence, warning: pubmedWarning, model, privacy: "Somente valores numéricos, unidades e faixas de referência foram enviados. Nenhum identificador ou observação livre foi incluído." }, 200, origin);
     } catch (error) {
       return json({ error: String(error?.message || "Erro inesperado.").slice(0, 300) }, 502, origin);
     }
