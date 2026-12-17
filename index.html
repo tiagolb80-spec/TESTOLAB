@@ -355,7 +355,7 @@ async function syncNativeReminders(){
     if(!db.reminder.enabled){$("remStatus").textContent="Lembretes desativados.";return true;}
     const dates=reminderDates(db.reminder);
     if(!dates.length){$("remStatus").textContent="Não foi possível calcular as próximas datas. Confira data, intervalo e horário.";return false;}
-    await plugin.schedule({notifications:dates.map((at,i)=>({id:REMINDER_NOTIFICATION_BASE+i,title:"TESTOLAB",body:"BORA MONSTRÃO, HOJE É DIA DE TOMAR SUA TESTO",schedule:{at,allowWhileIdle:true},smallIcon:"ic_stat_icon_config_sample"}))});
+    await plugin.schedule({notifications:dates.map((at,i)=>({id:REMINDER_NOTIFICATION_BASE+i,title:"TESTOLAB",body:"BORA MONSTRÃO, HOJE É DIA DE TOMAR SUA TESTO",schedule:{at,allowWhileIdle:true}}))});
     $("remStatus").textContent="Lembrete Android agendado. Próximo alerta: "+dates[0].toLocaleString("pt-BR")+". Foram programadas "+dates.length+" ocorrências futuras.";
     return true;
   }catch(error){$("remStatus").textContent="Falha ao agendar no Android: "+(error.message||error);return false;}
