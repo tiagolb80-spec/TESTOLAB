@@ -223,6 +223,7 @@ async function interpretWithAI(lab,button){
       result.sources.forEach(source=>{const li=document.createElement("li");const a=document.createElement("a");a.href=source.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=source.title+" ("+(source.year||"ano não informado")+")";li.appendChild(a);list.appendChild(li)});
       section.appendChild(list);
     }
+    if(result.warning){const warning=document.createElement("p");warning.className="muted";warning.textContent=result.warning;section.appendChild(warning)}
     box.appendChild(section);button.textContent="Interpretação concluída";
   }catch(error){const msg=document.createElement("p");msg.className="muted";msg.textContent="Não foi possível usar a IA: "+error.message;box.appendChild(msg);button.disabled=false;button.textContent="Tentar novamente com IA"}
 }
