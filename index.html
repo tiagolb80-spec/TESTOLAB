@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>TestoLab</title>
+<meta name="theme-color" content="#070d18"><title>TestoLab</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#151f30;--panel2:#1b2940;--line:#2b3b53;--txt:#edf3fb;--muted:#9aabc0;--accent:#62d6b5;--warn:#f3c879}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{padding:24px 18px 18px;background:linear-gradient(135deg,#17263a,#101827);border-bottom:1px solid var(--line)}header .top{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:25px;margin:0;letter-spacing:.4px}header p{margin:7px 0 0;color:var(--muted);font-size:13px}.tag{font-size:11px;color:var(--accent);border:1px solid #326e65;padding:5px 9px;border-radius:20px}
@@ -52,7 +52,7 @@ input,select,textarea{background:#091321;border-color:#2a3d56;border-radius:11px
 
 </style></head>
 <body>
-<header><div class="top"><h1>TESTOLAB</h1><span class="tag">PROTÓTIPO 0.1</span></div><p>Registro, cálculo e acompanhamento laboratorial</p></header>
+<header><div class="top"><h1>TESTOLAB</h1><span class="tag">DARK PREMIUM</span></div><p>Registro, cálculo e acompanhamento laboratorial</p></header>
 <nav>
 <button class="active" data-tab="dashboard">Visão geral</button><button data-tab="calc">Calculadora</button><button data-tab="labs">Exames</button><button data-tab="model">Modelo</button><button data-tab="reminders">Lembretes</button><button data-tab="data">Dados</button>
 </nav>
@@ -108,14 +108,14 @@ input,select,textarea{background:#091321;border-color:#2a3d56;border-radius:11px
 <div class="grid" style="margin-top:14px"><div class="field"><label>Data de referência</label><input id="remDate" type="date"></div><div class="field"><label>Intervalo (dias)</label><input id="remInterval" type="number" min="1" step="1" placeholder="Ex.: 14"></div></div>
 <div class="field"><label>Horário do lembrete</label><input id="remTime" type="time" value="12:00"></div>
 <div class="notice">Mensagem do lembrete: “BORA MONSTRÃO, HOJE É DIA DE TOMAR SUA TESTO”.</div>
-<div class="actions" style="margin-top:13px"><button class="primary" id="saveReminder">Salvar lembrete</button><button class="secondary" id="testReminder">Testar notificação</button></div><p class="muted" id="remStatus" style="margin-top:12px">No protótipo web, lembretes dependem das permissões e limitações do navegador. A versão Android terá notificações locais nativas, inclusive com o app fechado.</p></div>
+<div class="actions" style="margin-top:13px"><button class="primary" id="saveReminder">Salvar lembrete</button><button class="secondary" id="testReminder">Testar notificação</button></div><p class="muted" id="remStatus" style="margin-top:12px">Na versão web, lembretes dependem das permissões e limitações do navegador. A versão Android terá notificações locais nativas, inclusive com o app fechado.</p></div>
 </section>
 <section class="view" id="data">
-<div class="card"><h2>Backup e restauração</h2><p class="muted">Exporte seus registros em JSON para guardar uma cópia. Os dados deste protótipo ficam no armazenamento local deste navegador.</p><div class="actions"><button class="primary" id="exportData">Exportar backup</button><label class="secondary" for="importFile">Importar backup JSON</label><input id="importFile" type="file" accept="application/json" class="hidden"></div><p class="muted" id="dataStatus"></p></div>
+<div class="card"><h2>Backup e restauração</h2><p class="muted">Exporte seus registros em JSON para guardar uma cópia. Os dados deste aplicativo ficam no armazenamento local deste navegador.</p><div class="actions"><button class="primary" id="exportData">Exportar backup</button><label class="secondary" for="importFile">Importar backup JSON</label><input id="importFile" type="file" accept="application/json" class="hidden"></div><p class="muted" id="dataStatus"></p></div>
 <div class="card"><h2>Configuração da IA gratuita</h2><p class="muted">Cole aqui o endereço do seu Cloudflare Worker depois de implantá-lo. A chave do Gemini nunca deve ser colocada neste campo nem no aplicativo.</p><div class="field"><label for="aiEndpoint">Endereço do servidor HTTPS</label><input id="aiEndpoint" type="url" placeholder="https://testolab-ai.seu-subdominio.workers.dev"></div><div class="actions"><button class="primary" id="saveAIEndpoint">Salvar endereço</button><button class="secondary" id="testAIEndpoint">Testar conexão</button></div><p id="aiEndpointStatus" class="muted"></p></div>
 <div class="card"><h2>Privacidade</h2><p class="muted">Os exames ficam no armazenamento local do dispositivo. Se você escolher usar a IA, somente valores numéricos, unidades e faixas de referência são enviados ao servidor configurado; datas, formulação, observações, nome, documentos e identificadores não são enviados. O Gemini gratuito pode usar o conteúdo enviado para melhorar produtos do Google. Faça backups regulares e não envie dados que possam identificar você.</p><button class="secondary" id="clearData">Apagar todos os dados locais</button></div>
 </section>
-</main><footer>TESTOLAB • Protótipo para avaliação • Não substitui acompanhamento médico</footer>
+</main><footer>TESTOLAB • Acompanhamento hormonal e laboratorial • Não substitui acompanhamento médico</footer>
 <script>
 const $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10);
 let db={apps:[],labs:[],reminder:{enabled:false,date:today,interval:14,time:"12:00"}};
@@ -453,7 +453,7 @@ $("testReminder").onclick=async()=>{
 };
 $("exportData").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="testolab-backup-"+today+".json";a.click();URL.revokeObjectURL(a.href)};
 $("importFile").onchange=async e=>{try{const obj=JSON.parse(await e.target.files[0].text());if(!Array.isArray(obj.apps)||!Array.isArray(obj.labs))throw Error();if(confirm("Substituir os dados atuais pelo backup?")){db=obj;persist();$("dataStatus").textContent="Backup importado."}}catch(err){alert("Arquivo inválido ou incompatível.")}e.target.value=""};
-$("clearData").onclick=()=>{if(confirm("Apagar permanentemente todos os registros locais deste protótipo?")){db={apps:[],labs:[],reminder:{enabled:false,date:today,interval:14,time:"12:00"}};persist();$("dataStatus").textContent="Dados locais apagados."}};
+$("clearData").onclick=()=>{if(confirm("Apagar permanentemente todos os registros locais deste aplicativo?")){db={apps:[],labs:[],reminder:{enabled:false,date:today,interval:14,time:"12:00"}};persist();$("dataStatus").textContent="Dados locais apagados."}};
 renderAll();
 if(nativeLocalNotifications())setTimeout(()=>syncNativeReminders(),700);
 drawProjection();
